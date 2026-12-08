@@ -5,7 +5,8 @@
     { number: 2, file: 'week-02.html' },
     { number: 3, file: 'week-03.html' },
     { number: 4, file: 'week-04.html' },
-    { number: 5, file: 'week-05.html' }
+    { number: 5, file: 'week-05.html' },
+    { number: 6, file: 'week-06.html' }
   ];
   const labels = {
     es: { weeks: 'Semanas', all: 'Todas las semanas', previous: 'Semana anterior', next: 'Semana siguiente', soon: 'Próximamente', navigation: 'Navegación entre semanas', week: 'Semana' },

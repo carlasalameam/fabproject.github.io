@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Semana 06 · Diseño electrónico, entradas y salidas · APIA</title>
+  <link rel="stylesheet" href="week-06.css">
+  <link rel="stylesheet" href="../site-navigation.css">
+  <script src="week-06.js" defer></script>
+  <script src="../site-navigation.js?v=7" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">APIA</a>
+      <nav class="navlinks" aria-label="Principal">
+        <a href="../index.html" data-nav-label="home">Inicio</a>
+        <a href="../index.html#assignments" data-nav-label="weeks">Semanas</a>
+      </nav>
+      <div class="controls">
+        <button type="button" data-set-language="es" aria-label="Español" aria-pressed="true">ES</button>
+        <button type="button" data-set-language="en" aria-label="English" aria-pressed="false">EN</button>
+        <button type="button" id="theme" aria-pressed="false"><span lang="es">Tema oscuro</span><span lang="en">Dark theme</span></button>
+      </div>
+    </div>
+  </header>
+  <main class="week-document">
+    <header class="intro">
+      <p class="eyebrow"><span lang="es">Semana 06</span><span lang="en">Week 06</span></p>
+      <h1><span lang="es">Diseño electrónico, entradas y salidas</span><span lang="en">Electronics design, inputs and outputs</span></h1>
+      <p lang="es">La banda transportadora de Rodrigo Guamán sirve como ejemplo para conectar los cuatro bloques. Un sensor mide la distancia, un microcontrolador interpreta la lectura y una interfaz muestra el resultado.</p>
+      <p lang="en">Rodrigo Guamán’s conveyor belt provides an example that connects the four topics. A sensor measures distance, a microcontroller interprets the reading, and an interface displays the result.</p>
+    </header>
+    <nav class="contents" aria-labelledby="contents-title">
+      <h2 id="contents-title"><span lang="es">Contenido</span><span lang="en">Contents</span></h2>
+      <ol>
+        <li><a href="#microcontroladores"><span lang="es">Microcontroladores y circuitos básicos</span><span lang="en">Microcontrollers and basic circuits</span></a></li>
+        <li><a href="#pcb"><span lang="es">Pinout y diseño de la PCB</span><span lang="en">Pinout and PCB design</span></a></li>
+        <li><a href="#entradas-salidas"><span lang="es">Dispositivos de entrada y salida</span><span lang="en">Input and output devices</span></a></li>
+        <li><a href="#programacion"><span lang="es">Programación e interfaz</span><span lang="en">Programming and interface</span></a></li>
+      </ol>
+    </nav>
+    <section id="microcontroladores">
+      <h2><span lang="es">1. Microcontroladores y circuitos básicos</span><span lang="en">1. Microcontrollers and basic circuits</span></h2>
+      <div lang="es">
+        <p>Un <strong>microcontrolador</strong> es un circuito integrado programable que puede leer señales, tomar decisiones y controlar otros componentes. Una placa de desarrollo facilita su uso al incorporar conexiones para alimentación, programación y acceso a los pines. El <strong>Arduino UNO R3</strong> es común para empezar y carece de Wi-Fi y Bluetooth integrados. El <strong>Seeed Studio XIAO ESP32-C3</strong> es más compacto e incorpora <strong>Wi-Fi y Bluetooth Low Energy (BLE)</strong>. La disponibilidad de cada placa depende del proveedor.</p>
+        <p>El controlador ejecuta el programa y puede manejar varias entradas y salidas. En un circuito sencillo puede encender un LED. Para accionar un motor, normalmente envía una señal a un <strong>driver</strong> que maneja la corriente del motor.</p>
+      </div>
+      <div lang="en">
+        <p>A <strong>microcontroller</strong> is a programmable integrated circuit that reads signals, makes decisions, and controls other components. A development board makes it easier to use by providing power, programming, and pin connections. The <strong>Arduino UNO R3</strong> is a common starting point and has no built-in Wi-Fi or Bluetooth. The <strong>Seeed Studio XIAO ESP32-C3</strong> is smaller and includes <strong>Wi-Fi and Bluetooth Low Energy (BLE)</strong>. Availability depends on the supplier.</p>
+        <p>The controller runs the program and can handle multiple inputs and outputs. In a simple circuit it can turn on an LED. To operate a motor, it usually sends a signal to a <strong>driver</strong> that handles the motor current.</p>
+      </div>
+      <div class="figures boards">
+        <figure>
+          <img src="../images/week-06/arduino-uno-r3.jpg" alt="Placa Arduino UNO R3 con puerto USB y conectores de pines" data-alt-en="Arduino UNO R3 board with USB port and pin headers" width="500" height="375">
+          <figcaption><span lang="es">Arduino UNO R3. Fotografía de</span><span lang="en">Arduino UNO R3. Photograph by</span> <a href="https://docs.arduino.cc/hardware/uno-rev3/">Arduino</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</figcaption>
+        </figure>
+        <figure>
+          <a href="../images/week-06/xiao-pin-map.webp"><img src="../images/week-06/xiao-pin-map.webp" alt="Mapa frontal de los pines del XIAO ESP32-C3, con alimentación, GPIO, I²C, UART y SPI" data-alt-en="Front-view XIAO ESP32-C3 pin map showing power, GPIO, I²C, UART, and SPI" width="960" height="620"></a>
+          <figcaption><span lang="es">Mapa de pines elaborado a partir de la</span><span lang="en">Pin map based on the</span> <a href="https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/#pin-map"><span lang="es">documentación oficial de Seeed Studio</span><span lang="en">official Seeed Studio documentation</span></a>.</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section id="pcb">
+      <h2><span lang="es">2. Pinout y diseño de la PCB</span><span lang="en">2. Pinout and PCB design</span></h2>
+      <div lang="es">
+        <p>El <strong>pinout</strong> indica la función de cada pin. En el XIAO ESP32-C3, <code>5V</code>, <code>3V3</code> y <code>GND</code> corresponden a alimentación y referencia eléctrica. Los <strong>GPIO</strong> se configuran como entradas o salidas. Algunos permiten leer señales analógicas, generar PWM o comunicarse mediante I²C, SPI o UART. Antes de conectar un componente, comprueba la función del pin y el voltaje de la señal.</p>
+        <p>La <strong>protoboard</strong> permite probar conexiones sin soldadura. Una vez validado el circuito, las pistas de cobre de una <strong>PCB</strong> pueden conectar sus componentes de forma permanente. En <strong>KiCad</strong> se dibuja el esquema y después se ubican los componentes y se trazan las pistas.</p>
+        <p>El grabado químico retira el cobre sobrante. El <strong>fresado de aislamiento</strong> retira cobre alrededor de las pistas. Si la práctica incluye el uso de láser para preparar una máscara u otro paso, ese procedimiento se documenta con el equipo y el material utilizados.</p>
+      </div>
+      <div lang="en">
+        <p>A <strong>pinout</strong> shows what each pin does. On the XIAO ESP32-C3, <code>5V</code>, <code>3V3</code>, and <code>GND</code> provide power connections and an electrical reference. <strong>GPIO</strong> pins can be configured as inputs or outputs. Some can read analog signals, generate PWM, or communicate over I²C, SPI, or UART. Check the pin function and signal voltage before connecting a component.</p>
+        <p>A <strong>breadboard</strong> lets you test connections without soldering. Once the circuit has been validated, copper traces on a <strong>PCB</strong> can connect the components permanently. In <strong>KiCad</strong>, you draw the schematic, place the components, and then route the traces.</p>
+        <p>Chemical etching removes excess copper. <strong>Isolation milling</strong> removes copper around the traces. If the lab uses a laser to prepare a mask or perform another step, document the equipment and material used for that process.</p>
+      </div>
+      <figure class="comparison">
+        <img src="../images/week-06/breadboard-pcb.webp" alt="Ilustración de una protoboard cableada a la izquierda y una PCB con pistas de cobre a la derecha" data-alt-en="Illustration of a wired breadboard on the left and a PCB with copper traces on the right" width="960" height="480" loading="lazy">
+        <figcaption><span lang="es">Comparación conceptual del cableado de prueba en protoboard y el trazado de pistas de una PCB, que se puede diseñar en KiCad.</span><span lang="en">Conceptual comparison of test wiring on a breadboard and trace routing on a PCB, which can be designed in KiCad.</span></figcaption>
+      </figure>
+    </section>
+    <section id="entradas-salidas">
+      <h2><span lang="es">3. Dispositivos de entrada y salida</span><span lang="en">3. Input and output devices</span></h2>
+      <div lang="es">
+        <p>Un dispositivo de <strong>entrada</strong> entrega información al controlador. El <strong>HC-SR04</strong> mide distancia emitiendo un pulso ultrasónico y midiendo cuánto tarda en volver el eco. En una banda transportadora, el programa puede usar esa distancia para detectar objetos.</p>
+        <p><code>TRIG</code> recibe la orden de medición y <code>ECHO</code> entrega el pulso de respuesta. Como <code>ECHO</code> puede entregar <strong>5 V</strong> y el XIAO usa lógica de <strong>3,3 V</strong>, se adapta la señal con un divisor de voltaje antes de conectarla al GPIO.</p>
+        <p>Los dispositivos de <strong>salida</strong> ejecutan una acción. El tipo de motor depende de si se necesita giro continuo, un ángulo concreto o movimiento por incrementos.</p>
+      </div>
+      <div lang="en">
+        <p>An <strong>input</strong> device provides information to the controller. The <strong>HC-SR04</strong> measures distance by emitting an ultrasonic pulse and timing how long the echo takes to return. On a conveyor belt, the program can use that distance to detect objects.</p>
+        <p><code>TRIG</code> receives the measurement command and <code>ECHO</code> returns the response pulse. Because <code>ECHO</code> can output <strong>5 V</strong> and the XIAO uses <strong>3.3 V</strong> logic, a voltage divider brings the signal down before it reaches the GPIO.</p>
+        <p><strong>Output</strong> devices perform an action. The choice of motor depends on whether you need continuous rotation, a specific angle, or movement in increments.</p>
+      </div>
+      <div class="figures devices">
+        <figure>
+          <img src="../images/week-06/hc-sr04.webp" alt="Módulo HC-SR04 con dos transductores ultrasónicos" data-alt-en="HC-SR04 module with two ultrasonic transducers" width="720" height="420" loading="lazy">
+          <figcaption><strong>HC-SR04.</strong> <span lang="es">Mide distancia mediante el tiempo de retorno del eco.</span><span lang="en">Measures distance from the echo’s travel time.</span></figcaption>
+        </figure>
+        <figure>
+          <img src="../images/week-06/dc-motor.webp" alt="Motor de corriente continua con eje y dos cables" data-alt-en="DC motor with a shaft and two wires" width="720" height="420" loading="lazy">
+          <figcaption><strong><span lang="es">Motor DC.</span><span lang="en">DC motor.</span></strong> <span lang="es">Gira de forma continua mientras recibe alimentación. Puede mover una banda transportadora.</span><span lang="en">Rotates continuously while powered. It can move a conveyor belt.</span></figcaption>
+        </figure>
+        <figure>
+          <img src="../images/week-06/servo.webp" alt="Servomotor con brazo de salida y cable de tres hilos" data-alt-en="Servo motor with an output arm and a three-wire cable" width="720" height="420" loading="lazy">
+          <figcaption><strong><span lang="es">Servomotor de posición.</span><span lang="en">Positional servo.</span></strong> <span lang="es">Mueve su eje al ángulo indicado por la señal. Puede abrir una compuerta.</span><span lang="en">Moves its shaft to the angle set by the control signal. It can open a gate.</span></figcaption>
+        </figure>
+        <figure>
+          <img src="../images/week-06/stepper.webp" alt="Motor paso a paso de carcasa cuadrada con eje central" data-alt-en="Square-bodied stepper motor with a central shaft" width="720" height="420" loading="lazy">
+          <figcaption><strong><span lang="es">Motor paso a paso.</span><span lang="en">Stepper motor.</span></strong> <span lang="es">Avanza en incrementos controlados por un driver. Puede posicionar los ejes de una impresora 3D.</span><span lang="en">Moves in increments controlled by a driver. It can position a 3D printer’s axes.</span></figcaption>
+        </figure>
+      </div>
+    </section>
+    <section id="programacion">
+      <h2><span lang="es">4. Programación e interfaz</span><span lang="en">4. Programming and interface</span></h2>
+      <div lang="es">
+        <p><strong>Wokwi</strong> permite simular el circuito y revisar la lógica antes del montaje. <strong>Arduino IDE</strong> sirve para escribir, compilar y cargar el programa, normalmente en C++ con el entorno Arduino. <strong>MicroPython</strong> es otra opción para placas compatibles. <strong>KiCad</strong> se utiliza para el esquema electrónico y la PCB.</p>
+        <p>Antes de pedir código a una IA, define qué dato entra, cómo se interpreta y qué debe ocurrir después. Para el ejemplo de la banda transportadora:</p>
+        <ol class="sequence">
+          <li>Medir la distancia con el sensor.</li>
+          <li>Comparar la lectura con un umbral para decidir si hay un objeto.</li>
+          <li>Iniciar el cronómetro cuando el objeto entra en la zona de detección y detenerlo cuando sale.</li>
+          <li>Actualizar el contador de objetos y el tiempo del ciclo.</li>
+          <li>Mostrar los resultados en una interfaz como <strong>Blynk</strong> y permitir reiniciar el registro.</li>
+        </ol>
+        <p>Un prompt útil especifica la placa, los componentes, los pines, los niveles de voltaje, la regla de detección y los resultados esperados. Así se puede comprobar primero la lectura, después la detección y por último la actualización de la interfaz.</p>
+      </div>
+      <div lang="en">
+        <p><strong>Wokwi</strong> simulates the circuit so you can check the logic before assembly. The <strong>Arduino IDE</strong> is used to write, compile, and upload programs, typically in C++ with the Arduino framework. <strong>MicroPython</strong> is another option for compatible boards. <strong>KiCad</strong> is used to design the schematic and PCB.</p>
+        <p>Before asking an AI to write code, define what data comes in, how it is interpreted, and what should happen next. For the conveyor belt example:</p>
+        <ol class="sequence">
+          <li>Measure the distance with the sensor.</li>
+          <li>Compare the reading with a threshold to determine whether an object is present.</li>
+          <li>Start the timer when the object enters the detection zone and stop it when the object leaves.</li>
+          <li>Update the object count and cycle time.</li>
+          <li>Display the results in an interface such as <strong>Blynk</strong> and allow the user to reset the record.</li>
+        </ol>
+        <p>A useful prompt specifies the board, components, pins, voltage levels, detection rule, and expected results. This lets you check the sensor reading first, then object detection, and finally the interface update.</p>
+      </div>
+    </section>
+    <section aria-labelledby="references">
+      <h2 id="references"><span lang="es">Referencias</span><span lang="en">References</span></h2>
+      <ul>
+        <li><a href="https://fabacademy.org/2026/labs/zoi/students/rodrigo-guaman/assignments/w15.html">Rodrigo Guamán · Fab Academy 2026 · Interface and Application Programming</a></li>
+        <li><a href="https://docs.arduino.cc/hardware/uno-rev3/">Arduino · UNO R3</a></li>
+        <li><a href="https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/">Seeed Studio · Getting Started with XIAO ESP32C3</a></li>
+      </ul>
+    </section>
+    <nav class="week-pagination" data-week="6" aria-label="Navegación entre semanas">
+      <a class="week-nav-link" href="week-05.html" rel="prev"><span>← Semana anterior</span><strong>Semana 05</strong></a>
+      <a class="week-nav-all" href="../index.html#assignments">Todas las semanas</a>
+    </nav>
+  </main>
+</body>
+</html>
